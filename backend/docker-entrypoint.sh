@@ -14,9 +14,9 @@ mkdir -p /var/www/backend/storage/framework/cache/data \
          /var/www/backend/storage/logs \
          /var/www/backend/bootstrap/cache
 
-# Ensure proper permissions
+# Ensure proper permissions (777 on storage prevents volume permission collisions between root and www-data)
 chown -R www-data:www-data /var/www/backend/storage /var/www/backend/bootstrap/cache
-chmod -R 775 /var/www/backend/storage /var/www/backend/bootstrap/cache
+chmod -R 777 /var/www/backend/storage /var/www/backend/bootstrap/cache
 
 # Clean any broken storage directory or link, then recreate proper symlink
 rm -rf /var/www/backend/public/storage

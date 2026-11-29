@@ -162,8 +162,6 @@ class ProductController extends Controller
         $file = $request->file('image');
         $fileName = 'prod_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
         
-        // Pastikan direktori public/products tersedia
-        \Illuminate\Support\Facades\Storage::disk('public')->makeDirectory('products');
         $path = $file->storeAs('products', $fileName, 'public');
 
         $publicUrl = '/storage/' . $path;
