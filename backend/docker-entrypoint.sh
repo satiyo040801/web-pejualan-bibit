@@ -18,6 +18,14 @@ mkdir -p /var/www/backend/storage/framework/cache/data \
 chown -R www-data:www-data /var/www/backend/storage /var/www/backend/bootstrap/cache
 chmod -R 777 /var/www/backend/storage /var/www/backend/bootstrap/cache
 
+# Ensure Nginx temp buffering directories are owned by www-data to allow file uploads
+mkdir -p /var/lib/nginx/tmp/client_body \
+         /var/lib/nginx/tmp/proxy \
+         /var/lib/nginx/tmp/fastcgi \
+         /var/log/nginx
+chown -R www-data:www-data /var/lib/nginx /var/log/nginx
+chmod -R 777 /var/lib/nginx
+
 # Clean any broken storage directory or link, then recreate proper symlink
 rm -rf /var/www/backend/public/storage
 php artisan storage:link || true
