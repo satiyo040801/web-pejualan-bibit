@@ -1,5 +1,5 @@
 # Production Dockerfile for Laravel Backend
-FROM php:8.3-fpm-alpine
+FROM php:8.4-fpm-alpine
 
 # Set working directory
 WORKDIR /var/www/backend
@@ -39,7 +39,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./
 
 # Install Composer dependencies (production only, no dev, without running scripts yet)
-RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader --prefer-dist
+RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader --prefer-dist --ignore-platform-req=php+
 
 # Copy full application code
 COPY . .
