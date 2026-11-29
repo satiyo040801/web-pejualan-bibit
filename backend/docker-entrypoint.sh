@@ -1,0 +1,37 @@
+#!/bin/sh
+set -e
+
+echo "==> Initializing Laravel Application Container..."
+
+# Ensure storage and cache directories exist
+mkdir -p /var/www/backend/storage/framework/cache/data \
+         /var/www/backend/storage/framework/sessions \
+         /var/www/backend/storage/framework/views \
+         /var/www/backend/storage/app/public \
+         /var/www/backend/storage/logs \
+         /var/www/backend/bootstrap/cache
+
+# Ensure proper permissions
+chown -R www-data:www-data /var/www/backend/storage /var/www/backend/bootstrap/cache
+chmod -R 775 /var/www/backend/storage /var/www/backend/bootstrap/cache
+
+# Create storage symlink if not already linked
+php artisan storage:link --force || true
+
+# Generate application key if missing
+if [ -z "$APP_KEY" ]; then
+    if ! grep -q "APP_KEY=base64:" /var/www/backend/.env 2>/dev/null; then
+        echo "==> Generating application key..."
+        php artisan key:generate --force || true
+    fi
+fi
+
+# In production mode, optimize Laravel caches
+if [ "$APP_ENV" = "production" ]; then
+    echo "==> Production mode detected. Optimizing routes and views..."
+    php artisan route:cache || true
+    php artisan view:cache || true
+fi
+
+echo "==> Starting web & php services via Supervisor..."
+exec "$@"

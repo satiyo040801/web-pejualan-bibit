@@ -1,0 +1,62 @@
+# ==============================================================================
+# Backend .gitignore - Laravel 11 Production API
+# ==============================================================================
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+*.key
+auth.json
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Compiled assets
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+
+# Storage & Cache (Excluding structure placeholders)
+/storage/*.key
+/storage/pail
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+/storage/logs/*
+!/storage/framework/cache/.gitignore
+!/storage/framework/sessions/.gitignore
+!/storage/framework/views/.gitignore
+!/storage/framework/testing/.gitignore
+!/storage/logs/.gitignore
+/storage/app/public/*
+!/storage/app/public/.gitignore
+
+# Databases & SQLite
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db
+*.sql
+
+# Logs & testing
+*.log
+.phpunit.result.cache
+.phpunit.cache
+
+# IDE & system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.phpactor.json
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+/.codex
+/.cursor/
+/.nova
+/.zed

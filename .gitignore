@@ -1,0 +1,110 @@
+# ==============================================================================
+# Root .gitignore - Rumah Bibit Monorepo (Production Security Best Practices)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment & Sensitive Credentials (CRITICAL - NEVER COMMIT)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.key
+*.pem
+*.cert
+auth.json
+
+# ------------------------------------------------------------------------------
+# 2. Dependencies & Package Managers
+# ------------------------------------------------------------------------------
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+vendor/
+backend/vendor/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ------------------------------------------------------------------------------
+# 3. Build & Static Output
+# ------------------------------------------------------------------------------
+dist/
+dist-ssr/
+frontend/dist/
+public/build/
+public/hot
+backend/public/build/
+backend/public/hot
+backend/public/storage
+
+# ------------------------------------------------------------------------------
+# 4. Database & Dump Files (SECURITY - RAW DATA)
+# ------------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db
+backend/database/*.sqlite
+backend/database/*.sqlite3
+backend/database/*.db
+*.sql
+*.sql.gz
+*.dump
+mysql_data/
+docker/data/
+
+# ------------------------------------------------------------------------------
+# 5. Laravel Framework & Storage
+# ------------------------------------------------------------------------------
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/testing/*
+backend/storage/framework/views/*
+backend/storage/logs/*
+!backend/storage/framework/cache/.gitignore
+!backend/storage/framework/sessions/.gitignore
+!backend/storage/framework/testing/.gitignore
+!backend/storage/framework/views/.gitignore
+!backend/storage/logs/.gitignore
+backend/storage/app/public/*
+!backend/storage/app/public/.gitignore
+.phpunit.result.cache
+.phpunit.cache
+
+# ------------------------------------------------------------------------------
+# 6. IDE, Editors & Operating System
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+.phpactor.json
