@@ -32,7 +32,9 @@ auth.json
 !/storage/framework/views/.gitignore
 !/storage/framework/testing/.gitignore
 !/storage/logs/.gitignore
-/storage/app/public/*
+# Storage & Public Media (Only ignore dynamic uploaded proofs, keep starter media)
+/storage/app/public/proofs/*
+!/storage/app/public/proofs/.gitignore
 !/storage/app/public/.gitignore
 
 # Databases & SQLite

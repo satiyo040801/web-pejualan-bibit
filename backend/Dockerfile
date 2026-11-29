@@ -47,7 +47,8 @@ RUN composer dump-autoload --optimize --no-dev --classmap-authoritative
 COPY php.ini /usr/local/etc/php/conf.d/custom-production.ini
 
 # Copy Nginx configuration (Alpine uses /etc/nginx/http.d/)
-RUN mkdir -p /etc/nginx/http.d
+RUN mkdir -p /etc/nginx/http.d \
+    && sed -i 's/user nginx;/user www-data;/' /etc/nginx/nginx.conf 2>/dev/null || true
 COPY nginx.conf /etc/nginx/http.d/default.conf
 
 # Copy Supervisord configuration

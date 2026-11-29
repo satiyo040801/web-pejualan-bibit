@@ -7,7 +7,10 @@ echo "==> Initializing Laravel Application Container..."
 mkdir -p /var/www/backend/storage/framework/cache/data \
          /var/www/backend/storage/framework/sessions \
          /var/www/backend/storage/framework/views \
-         /var/www/backend/storage/app/public \
+         /var/www/backend/storage/app/public/products \
+         /var/www/backend/storage/app/public/hero \
+         /var/www/backend/storage/app/public/avatars \
+         /var/www/backend/storage/app/public/proofs \
          /var/www/backend/storage/logs \
          /var/www/backend/bootstrap/cache
 
@@ -27,9 +30,10 @@ if [ -z "$APP_KEY" ]; then
     fi
 fi
 
-# In production mode, optimize Laravel caches
+# In production mode, optimize Laravel caches for ultra-fast response times
 if [ "$APP_ENV" = "production" ]; then
-    echo "==> Production mode detected. Optimizing routes and views..."
+    echo "==> Production mode detected. Optimizing config, routes, and views..."
+    php artisan config:cache || true
     php artisan route:cache || true
     php artisan view:cache || true
 fi

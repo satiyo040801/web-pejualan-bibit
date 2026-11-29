@@ -75,7 +75,8 @@ backend/storage/logs/*
 !backend/storage/framework/testing/.gitignore
 !backend/storage/framework/views/.gitignore
 !backend/storage/logs/.gitignore
-backend/storage/app/public/*
+backend/storage/app/public/proofs/*
+!backend/storage/app/public/proofs/.gitignore
 !backend/storage/app/public/.gitignore
 .phpunit.result.cache
 .phpunit.cache
