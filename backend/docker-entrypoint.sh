@@ -15,8 +15,9 @@ mkdir -p /var/www/backend/storage/framework/cache/data \
 chown -R www-data:www-data /var/www/backend/storage /var/www/backend/bootstrap/cache
 chmod -R 775 /var/www/backend/storage /var/www/backend/bootstrap/cache
 
-# Create storage symlink if not already linked
-php artisan storage:link --force || true
+# Clean any broken storage directory or link, then recreate proper symlink
+rm -rf /var/www/backend/public/storage
+php artisan storage:link || true
 
 # Generate application key if missing
 if [ -z "$APP_KEY" ]; then
